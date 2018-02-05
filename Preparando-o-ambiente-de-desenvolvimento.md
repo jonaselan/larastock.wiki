@@ -128,3 +128,25 @@ docker-compose up -d nginx postgres
 ### 7 - Acesse no navegador 
 
 No endereço `http://PROJETO.test` você deverá ver o conteúdo do index. Se isso ocorre, está tudo pronto :)
+
+## Novo por aqui?
+
+Se você pretende criar um novo projeto, é importante prestar atenção em alguns detalhes:
+
+1 - Sempre que você subir seu container utilize o comando `docker-compose exec workspace bash`, para executar como compose e gulp
+
+2 - Quando entrar no container workspace, não execute comandos compose como root, em vez disso crie um usuário, por exemplo:
+
+```
+# criar 
+passwd laradock
+
+# logar 
+login laradock
+```
+E lembre sempre de logar, quando subir o workspace novamente
+
+3 - Para criar um novo projeto laravel use:
+```
+composer create-project laravel/laravel NOME-PROJETO
+```
