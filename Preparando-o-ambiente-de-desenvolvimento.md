@@ -118,7 +118,7 @@ Vá até o `/etc/hosts` e adicione os hosts que você colocou em `PROJETO.conf`
 127.0.0.1  PROJETO.test
 ...
 ```
-### 6 - Contruir e rodar ambiente 
+### 6 - Construir e rodar ambiente 
 
 Nesse exemplo você verá o NGINX (web server) e o Postgres (banco de dados) 
 ```
