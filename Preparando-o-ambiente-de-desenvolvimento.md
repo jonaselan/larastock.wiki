@@ -1,4 +1,4 @@
-O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente.
+O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente, mas está flexivel para ser utilizado em outros projetos, como vai ser demonstrado a frente.
 
 1 - Faça o clone do laradock
 
@@ -89,5 +89,5 @@ PHP_FPM_INSTALL_IMAGE_OPTIMIZERS=false
 PHP_FPM_INSTALL_IMAGEMAGICK=false
 PHP_FPM_INSTALL_PG_CLIENT=true
 
-
 ```
+4 - Configurar ngix
