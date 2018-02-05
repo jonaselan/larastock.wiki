@@ -1,19 +1,19 @@
 O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente, mas está flexivel para ser utilizado em outros projetos, como vai ser demonstrado a frente.
 
-1 - Faça o clone do laradock
+### 1 - Faça o clone do laradock
 
 ```
 git clone https://github.com/laradock/laradock
 ```
 
-2 - Copie o `.env`
+### 2 - Copie o `.env`
 
 Há um exemplo do arquivo de configuração que deve ser tomado como exemplo. Para isso utilize o comando:
 ```
 cp env-example .env
 ```
 
-3 - Configurar o `.env`
+### 3 - Configurar o `.env`
 
 Aqui é onde vai ser definido os softwares necessários para o desenvolvimento do projeto. Eles irão ser referenciadas no `docker-compose.yml`, então se for do seu interesse, pode verificar lá também. Abaixo é exposto o modelo de como o seu .env deve estar:
 ```
@@ -92,7 +92,7 @@ PHP_FPM_INSTALL_PG_CLIENT=true
 [...]
 
 ```
-4 - Configurar ngix
+### 4 - Configurar ngix
 Dentro do diretório que você baixou, vá até `ngix/sites`. Lá existem alguns exemplos de como podem ser feito o redirecionamento para diferentes projetos de acordo com o domínio. Crie ou edite algum, com a extensão `.conf` (e não `.example.conf`).
 
 Dentro desse novo arquivo, você vai precisar alterar somente duas linhas: `server_name` e `root`. No primeiro você deve colocar o host de sua aplicação (no que você vai conseguir acessar atráves do navegador) e no segundo o mapeamento. Por exemplo, se o sistema for PROJETO, o seu arquivo `PROJETO.conf` ficara assim:
@@ -110,7 +110,7 @@ Lembrando que o diretorio do seu projeto deve estar no mesmo que o laradock, par
      - index.html
 ```
 
-5 - Adicione o hosts
+### 5 - Adicione o hosts
 
 Vá até o `/etc/hosts` e adicione os hosts que você colocou em `PROJETO.conf`
 
@@ -118,6 +118,13 @@ Vá até o `/etc/hosts` e adicione os hosts que você colocou em `PROJETO.conf`
 127.0.0.1  PROJETO.test
 ...
 ```
+### 6 - Contruir e rodar ambiente 
 
-6 - Acesse no navegador
+Nesse exemplo você verá o NGINX (web server) e o Postgres (banco de dados) 
+```
+docker-compose up -d nginx postgres
+```
+
+### 7 - Acesse no navegador 
+
 No endereço `http://PROJETO.test` você deverá ver o conteúdo do index. Se isso ocorre, está tudo pronto :)
