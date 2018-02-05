@@ -112,7 +112,7 @@ Lembrando que o diretorio do seu projeto deve estar no mesmo que o laradock, par
 
 ### 5 - Adicione o hosts
 
-Vá até o `/etc/hosts` e adicione os hosts que você colocou em `PROJETO.conf`
+Vá até o `/etc/hosts` na sua máquina local e adicione os hosts que você colocou em `PROJETO.conf`
 
 ```
 127.0.0.1  PROJETO.test
