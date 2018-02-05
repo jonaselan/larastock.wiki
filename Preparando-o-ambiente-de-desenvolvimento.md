@@ -1,9 +1,93 @@
-# Bem vindo
-
 O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente.
 
-1º Faça o clone do laradock
+1 - Faça o clone do laradock
 
 ```
 git clone https://github.com/laradock/laradock
+```
+
+2 - Copie o `.env`
+Há um exemplo do arquivo de configuração que deve ser tomado como exemplo. Para isso utilize o comando:
+```
+# unix
+cp env-example `.env`
+```
+
+3 - Configurar o `.env`
+Aqui é onde vai ser definido os softwares necessários para o desenvolvimento do projeto. Eles irão ser referenciadas no `docker-compose.yml`, então se for do seu interesse, pode verificar lá também. Abaixo é exposto o modelo de como o seu .env deve estar:
+```
+### Application Path 
+# Se código estará disponivel em `/var/www`.
+
+APPLICATION=../
+
+### PHP Version
+PHP_VERSION=71
+
+[...]
+
+### WORKSPACE 
+WORKSPACE_INSTALL_XDEBUG=true
+WORKSPACE_INSTALL_LDAP=true
+WORKSPACE_INSTALL_SOAP=true
+WORKSPACE_INSTALL_IMAP=true
+WORKSPACE_INSTALL_MONGO=true
+WORKSPACE_INSTALL_AMQP=false
+WORKSPACE_INSTALL_PHPREDIS=false
+WORKSPACE_INSTALL_MSSQL=false
+WORKSPACE_INSTALL_NODE=true
+WORKSPACE_INSTALL_YARN=false
+WORKSPACE_INSTALL_DRUSH=false
+WORKSPACE_INSTALL_DRUPAL_CONSOLE=false
+WORKSPACE_INSTALL_AEROSPIKE=false
+WORKSPACE_INSTALL_V8JS=false
+WORKSPACE_COMPOSER_GLOBAL_INSTALL=false
+WORKSPACE_INSTALL_WORKSPACE_SSH=false
+WORKSPACE_INSTALL_LARAVEL_ENVOY=false
+WORKSPACE_INSTALL_LARAVEL_INSTALLER=false
+WORKSPACE_INSTALL_DEPLOYER=false
+WORKSPACE_INSTALL_LINUXBREW=false
+WORKSPACE_INSTALL_MC=false
+WORKSPACE_INSTALL_SYMFONY=false
+WORKSPACE_INSTALL_PYTHON=false
+WORKSPACE_INSTALL_IMAGE_OPTIMIZERS=false
+WORKSPACE_INSTALL_IMAGEMAGICK=false
+WORKSPACE_INSTALL_TERRAFORM=true
+WORKSPACE_INSTALL_DUSK_DEPS=false
+WORKSPACE_INSTALL_PG_CLIENT=true
+WORKSPACE_INSTALL_SWOOLE=false
+WORKSPACE_PUID=1000
+WORKSPACE_PGID=1000
+WORKSPACE_CHROME_DRIVER_VERSION=2.32
+WORKSPACE_NODE_VERSION=stable
+WORKSPACE_YARN_VERSION=latest
+WORKSPACE_TIMEZONE=UTC
+WORKSPACE_SSH_PORT=2222
+
+### PHP_FPM 
+PHP_FPM_INSTALL_XDEBUG=true
+PHP_FPM_INSTALL_MONGO=true
+PHP_FPM_INSTALL_AMQP=false
+PHP_FPM_INSTALL_MSSQL=false
+PHP_FPM_INSTALL_SOAP=true
+PHP_FPM_INSTALL_ZIP_ARCHIVE=false
+PHP_FPM_INSTALL_BCMATH=false
+PHP_FPM_INSTALL_GMP=false
+PHP_FPM_INSTALL_PHPREDIS=true
+PHP_FPM_INSTALL_MEMCACHED=true
+PHP_FPM_INSTALL_OPCACHE=true
+PHP_FPM_INSTALL_EXIF=true
+PHP_FPM_INSTALL_AEROSPIKE=false
+PHP_FPM_INSTALL_MYSQLI=false
+PHP_FPM_INSTALL_PGSQL=true
+PHP_FPM_INSTALL_TOKENIZER=true
+PHP_FPM_INSTALL_INTL=false
+PHP_FPM_INSTALL_GHOSTSCRIPT=false
+PHP_FPM_INSTALL_LDAP=true
+PHP_FPM_INSTALL_SWOOLE=false
+PHP_FPM_INSTALL_IMAGE_OPTIMIZERS=false
+PHP_FPM_INSTALL_IMAGEMAGICK=false
+PHP_FPM_INSTALL_PG_CLIENT=true
+
+
 ```
