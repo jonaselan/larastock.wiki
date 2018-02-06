@@ -1,4 +1,4 @@
-O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente.
+O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente. Vale ressaltar que dessa forma, o mesmo ambiente Docker será usado em todos os projetos postos nesse namespace.
 
 ### 1 - Faça o clone do laradock
 
@@ -16,6 +16,7 @@ cp env-example .env
 ### 3 - Configurar o `.env`
 
 Aqui é onde vai ser definido os softwares necessários para o desenvolvimento do projeto. Eles irão ser referenciadas no `docker-compose.yml`, então se for do seu interesse, pode verificar lá também. Abaixo é exposto o modelo de como o seu .env deve estar:
+
 ```
 ### Application Path 
 # Se código estará disponivel em `/var/www`.
@@ -92,18 +93,21 @@ PHP_FPM_INSTALL_PG_CLIENT=true
 [...]
 
 ```
+
 ### 4 - Configurar ngix
 Dentro do diretório que você baixou, vá até `ngix/sites`. Lá existem alguns exemplos de como podem ser feito o redirecionamento para diferentes projetos de acordo com o domínio. Crie ou edite algum, com a extensão `.conf` (e não `.example.conf`).
 
-Dentro desse novo arquivo, você vai precisar alterar somente duas linhas: `server_name` e `root`. No primeiro você deve colocar o host de sua aplicação (no que você vai conseguir acessar atráves do navegador) e no segundo o mapeamento. Por exemplo, se o sistema for PROJETO, o seu arquivo `PROJETO.conf` ficara assim:
+Dentro desse novo arquivo, você vai precisar alterar somente duas linhas: `server_name` e `root`. No primeiro você deve colocar o host de sua aplicação (no que você vai conseguir acessar atráves do navegador) e no segundo o mapeamento. Por exemplo, se o sistema for *PROJETO*, o seu arquivo `PROJETO.conf` ficara assim:
 
 ```
 [...]
     server_name PROJETO.test;
-    root /var/www/PROJETO/;
+    root /var/www/PROJETO/public;
 [...]
 ```
+
 Lembrando que o diretorio do seu projeto deve estar no mesmo que o laradock, para que o mapeamento seja feito com sucesso, dessa forma:
+
 ```
   + laradock
   + PROJETO
@@ -118,6 +122,7 @@ Vá até o `/etc/hosts` na sua máquina local e adicione os hosts que você colo
 127.0.0.1  PROJETO.test
 ...
 ```
+
 ### 6 - Construir e rodar ambiente 
 
 Nesse exemplo você verá o NGINX (web server) e o Postgres (banco de dados) 
