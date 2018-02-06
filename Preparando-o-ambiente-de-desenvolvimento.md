@@ -124,6 +124,7 @@ Nesse exemplo você verá o NGINX (web server) e o Postgres (banco de dados)
 ```
 docker-compose up -d nginx postgres
 ```
+Mas você pode levantar quantos quantos você quiser
 
 ### 7 - Acesse no navegador 
 
