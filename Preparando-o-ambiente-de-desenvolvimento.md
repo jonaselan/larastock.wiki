@@ -1,4 +1,4 @@
-O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente, mas está flexivel para ser utilizado em outros projetos, como vai ser demonstrado a frente.
+O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente.
 
 ### 1 - Faça o clone do laradock
 
