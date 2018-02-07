@@ -139,7 +139,7 @@ No endereço `http://PROJETO.test` você deverá ver o conteúdo do index. Se is
 
 Se você pretende criar um novo projeto, é importante prestar atenção em alguns detalhes:
 
-1 - Sempre que você subir seu container utilize o comando `docker-compose exec workspace bash`, para executar como compose e gulp
+1 - Sempre que você subir seu container utilize o comando `docker-compose exec workspace bash`, para executar outros comandos como compose e gulp
 
 2 - Quando entrar no container workspace, não execute comandos compose como root, em vez disso crie um usuário, por exemplo:
 
