@@ -177,4 +177,6 @@ php artisan key:generate
 # rodar migration
 php artisan migrate
 
+# outras dependencias
+npm install
 ```
