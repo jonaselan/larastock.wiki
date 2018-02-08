@@ -1,15 +1,16 @@
-O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda apenas o básico para rodar esse projeto no seu ambiente. Vale ressaltar que dessa forma, o mesmo ambiente Docker será usado em todos os projetos postos nesse namespace.
+O tutorial aqui apresentado segue a [documentação oficial do laradock](http://laradock.io/getting-started/) e aborda o básico para rodar esse projeto ou um projeto laravel qualquer. Vale ressaltar que dessa forma, o mesmo ambiente Docker será usado em todos os projetos postos nesse namespace.
 
 ### 1 - Faça o clone do laradock
 
-```
+```bash
 git clone https://github.com/laradock/laradock
 ```
 
 ### 2 - Copie o `.env`
 
 Há um exemplo do arquivo de configuração que deve ser tomado como exemplo. Para isso utilize o comando:
-```
+
+```bash
 cp env-example .env
 ```
 
@@ -17,7 +18,7 @@ cp env-example .env
 
 Aqui é onde vai ser definido os softwares necessários para o desenvolvimento do projeto. Eles irão ser referenciadas no `docker-compose.yml`, então se for do seu interesse, pode verificar lá também. Abaixo é exposto o modelo de como o seu .env deve estar:
 
-```
+``` 
 ### Application Path 
 # Se código estará disponivel em `/var/www`.
 
@@ -126,9 +127,11 @@ Vá até o `/etc/hosts` na sua máquina local e adicione os hosts que você colo
 ### 6 - Construir e rodar ambiente 
 
 Nesse exemplo você verá o NGINX (web server) e o Postgres (banco de dados) 
-```
+
+```bash
 docker-compose up -d nginx postgres
 ```
+
 Mas você pode levantar quantos quantos você quiser
 
 ### 7 - Acesse no navegador 
@@ -143,7 +146,7 @@ Se você pretende criar um novo projeto, é importante prestar atenção em algu
 
 2 - Quando entrar no container workspace, não execute comandos compose como root, em vez disso crie um usuário, por exemplo:
 
-```
+```bash
 # criar 
 passwd laradock
 
@@ -153,6 +156,25 @@ login laradock
 E lembre sempre de logar, quando subir o workspace novamente
 
 3 - Para criar um novo projeto laravel use:
-```
+
+```bash
 composer create-project laravel/laravel NOME-PROJETO
+```
+
+## Clonando projeto laravel
+
+Quando você clona um projeto laravel para sua máquina, alguns arquivos/pastas essências para a execução perfeita do projeto não são baixados, como o arquivo `.env` (contem as variáveis de ambiente, que pode mudar de acordo com cada ambiente, por isso não é recomendavél versiona-la) e o diretorio vendor (é onde fica o source code laravel, plugins e outras dependências. Tudo que você usar de terceiros fica aqui). Logo é preciso executar alguns comandos para gerar no seu ambiente.
+
+```bash
+composer install
+
+# você deve adaptar o .env para suas necessidades, como o banco de dados (DB_DATABASE, DB_USERNAME, etc)
+cp .env.example .env
+
+# gera key unica da sua aplicação, por questões de segurança
+php artisan key:generate
+
+# rodar migration
+php artisan migrate
+
 ```
