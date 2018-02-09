@@ -179,4 +179,7 @@ php artisan migrate
 
 # outras dependencias
 npm install
+
+# esse código deve ser executado em paralelo ao desenvolvimento, para que assim o frontend funcione corretamente
+npm run watch
 ```
