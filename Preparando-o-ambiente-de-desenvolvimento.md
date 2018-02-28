@@ -177,9 +177,9 @@ php artisan key:generate
 # rodar migration
 php artisan migrate
 
-# outras dependencias
+# outras dependências
 npm install
 
-# esse código deve ser executado em paralelo ao desenvolvimento, para que assim o frontend funcione corretamente
+# compilar assets
 npm run watch
 ```
